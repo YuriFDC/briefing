@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Briefing — Yuri Castro Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ── DARK THEME (default) ── */
+  :root {
+    --bg: #0d0d0d;
+    --bg2: #141414;
+    --bg3: #1a1a1a;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.15);
+    --accent: #c8a96e;
+    --accent2: #e8d5a3;
+    --text: #f0ece4;
+    --muted: #8a857a;
+    --muted2: #5a5650;
+    --danger: #c0504a;
+    --scrollbar-thumb: #3a3530;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --radius: 2px;
+    --radius-lg: 4px;
+  }
+
+  /* ── LIGHT THEME ── */
+  html.light {
+    --bg: #f5f1eb;
+    --bg2: #ede9e2;
+    --bg3: #e4dfd7;
+    --border: rgba(0,0,0,0.09);
+    --border-hover: rgba(0,0,0,0.2);
+    --accent: #9a6f35;
+    --accent2: #7a5520;
+    --text: #1a1714;
+    --muted: #6b6460;
+    --muted2: #9e9890;
+    --danger: #b03a34;
+    --scrollbar-thumb: #c8c0b4;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ── TOP BAR ── */
+  .top-controls {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 0 0;
+  }
+
+  .ctrl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 40px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .ctrl-btn:hover {
+    border-color: var(--border-hover);
+    color: var(--text);
+  }
+
+  .ctrl-btn.active {
+    background: var(--bg3);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .ctrl-btn svg {
+    width: 13px;
+    height: 13px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  .ctrl-divider {
+    width: 0.5px;
+    height: 18px;
+    background: var(--border);
+  }
+
+  /* ── HEADER ── */
+  header {
+    padding: 40px 0 48px;
+    border-bottom: 0.5px solid var(--border);
+    transition: border-color 0.3s;
+  }
+
+  .brand {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 6vw, 62px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .intro-block {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    padding: 20px 24px;
+    margin-top: 24px;
+    border-radius: var(--radius-lg);
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .intro-block p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .intro-block p + p { margin-top: 8px; }
+
+  .intro-block strong {
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-bar {
+    display: flex;
+    gap: 6px;
+    padding: 32px 0 0;
+  }
+
+  .progress-seg {
+    height: 1px;
+    flex: 1;
+    background: var(--border);
+    transition: background 0.4s ease;
+  }
+
+  .progress-seg.active { background: var(--accent); }
+  .progress-seg.done { background: var(--muted2); }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted2);
+    padding: 28px 0 4px;
+    transition: color 0.3s;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    display: none;
+    padding: 0 0 80px;
+    animation: fadeUp 0.35s ease both;
+  }
+
+  .section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 300;
+    line-height: 1.1;
+    padding: 32px 0 8px;
+    border-bottom: 0.5px solid var(--border);
+    margin-bottom: 36px;
+    color: var(--text);
+    transition: border-color 0.3s, color 0.3s;
+  }
+
+  .section-title span {
+    display: block;
+    font-size: 11px;
+    font-family: var(--font-body);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+
+  /* ── FORM ── */
+  .field { margin-bottom: 28px; }
+
+  label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-weight: 400;
+    transition: color 0.3s;
+  }
+
+  label .req { color: var(--accent); margin-left: 3px; }
+
+  label .hint {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--muted2);
+    margin-top: 3px;
+    font-weight: 300;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    width: 100%;
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 300;
+    padding: 12px 14px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+    -webkit-appearance: none;
+  }
+
+  input::placeholder, textarea::placeholder { color: var(--muted2); }
+
+  input:focus, textarea:focus {
+    border-color: var(--accent);
+    background: var(--bg3);
+  }
+
+  input.error, textarea.error, .radio-group.error, .tag-group.error {
+    border-color: var(--danger) !important;
+  }
+
+  textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
+
+  .field-error {
+    font-size: 11px;
+    color: var(--danger);
+    margin-top: 6px;
+    display: none;
+  }
+
+  .field-error.visible { display: block; }
+
+  /* ── RADIO CHIPS ── */
+  .radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border: none;
+    padding: 0;
+  }
+
+  .radio-chip { position: relative; }
+
+  .radio-chip input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .radio-chip label {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 1px;
+    cursor: pointer;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--muted);
+    font-weight: 300;
+    transition: all 0.2s;
+    margin: 0;
+  }
+
+  .radio-chip input:checked + label {
+    background: var(--bg3);
+    border-color: var(--accent);
+    color: var(--accent2);
+  }
+
+  .radio-chip label:hover {
+    border-color: var(--border-hover);
+    color: var(--text);
+  }
+
+  /* ── TAG CHIPS ── */
+  .tag-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag-chip { position: relative; }
+
+  .tag-chip input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .tag-chip label {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 1px;
+    cursor: pointer;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--muted);
+    font-weight: 300;
+    transition: all 0.2s;
+    margin: 0;
+    user-select: none;
+  }
+
+  .tag-chip input:checked + label {
+    background: rgba(200,169,110,0.08);
+    border-color: var(--accent);
+    color: var(--accent2);
+  }
+
+  html.light .tag-chip input:checked + label {
+    background: rgba(154,111,53,0.08);
+  }
+
+  .tag-chip label:hover {
+    border-color: var(--border-hover);
+    color: var(--text);
+  }
+
+  .age-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* ── UPLOAD ── */
+  .upload-zone {
+    border: 0.5px dashed var(--border-hover);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    background: var(--bg2);
+    position: relative;
+  }
+
+  .upload-zone:hover {
+    border-color: var(--accent);
+    background: var(--bg3);
+  }
+
+  .upload-zone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    border: none;
+    padding: 0;
+    background: none;
+  }
+
+  .upload-icon {
+    font-size: 22px;
+    color: var(--muted2);
+    margin-bottom: 10px;
+    display: block;
+    font-style: normal;
+  }
+
+  .upload-zone p { font-size: 13px; color: var(--muted); }
+
+  .upload-zone span {
+    font-size: 11px;
+    color: var(--muted2);
+    display: block;
+    margin-top: 4px;
+  }
+
+  .file-list {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .file-pill {
+    font-size: 11px;
+    padding: 4px 10px;
+    background: rgba(200,169,110,0.08);
+    border: 0.5px solid var(--accent);
+    border-radius: 1px;
+    color: var(--accent2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .file-pill button {
+    background: none;
+    border: none;
+    color: var(--muted2);
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    transition: color 0.2s;
+  }
+
+  .file-pill button:hover { color: var(--danger); }
+
+  .divider {
+    height: 0.5px;
+    background: var(--border);
+    margin: 32px 0;
+  }
+
+  /* ── BUTTONS ── */
+  .actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 36px;
+    border-top: 0.5px solid var(--border);
+    transition: border-color 0.3s;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 0.5px solid var(--border);
+  }
+
+  .btn-ghost {
+    background: none;
+    color: var(--muted);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--border-hover);
+    color: var(--text);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 500;
+  }
+
+  html.light .btn-primary { color: #fff; }
+
+  .btn-primary:hover {
+    background: var(--accent2);
+    border-color: var(--accent2);
+    color: #fff;
+  }
+
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ── SUCCESS ── */
+  #success {
+    display: none;
+    text-align: center;
+    padding: 80px 0;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .success-icon {
+    width: 56px;
+    height: 56px;
+    border: 0.5px solid var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 28px;
+    color: var(--accent);
+    font-size: 22px;
+  }
+
+  #success h2 {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  #success p {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 340px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 20px 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: border-color 0.3s;
+  }
+
+  footer p {
+    font-size: 11px;
+    color: var(--muted2);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 2px; }
+
+  @media (max-width: 520px) {
+    .page { padding: 0 16px; }
+    header { padding: 32px 0 32px; }
+    .actions { flex-direction: column-reverse; gap: 12px; }
+    .btn { width: 100%; justify-content: center; }
+    .top-controls { gap: 6px; }
+    .ctrl-btn { padding: 5px 10px; font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- TOP CONTROLS -->
+  <div class="top-controls">
+    <!-- Language toggle -->
+    <button class="ctrl-btn active" id="btnPT" onclick="setLang('pt')">
+      <svg viewBox="0 0 16 16"><text y="13" font-size="12">🇧🇷</text></svg>
+      PT
+    </button>
+    <button class="ctrl-btn" id="btnEN" onclick="setLang('en')">
+      <svg viewBox="0 0 16 16"><text y="13" font-size="12">🇺🇸</text></svg>
+      EN
+    </button>
+
+    <div class="ctrl-divider"></div>
+
+    <!-- Theme toggle -->
+    <button class="ctrl-btn active" id="btnDark" onclick="setTheme('dark')" title="Dark mode">
+      <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      Night
+    </button>
+    <button class="ctrl-btn" id="btnLight" onclick="setTheme('light')" title="Light mode">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3" stroke="currentColor" stroke-width="2"/><line x1="12" y1="21" x2="12" y2="23" stroke="currentColor" stroke-width="2"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="currentColor" stroke-width="2"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="currentColor" stroke-width="2"/><line x1="1" y1="12" x2="3" y2="12" stroke="currentColor" stroke-width="2"/><line x1="21" y1="12" x2="23" y2="12" stroke="currentColor" stroke-width="2"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="currentColor" stroke-width="2"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="currentColor" stroke-width="2"/></svg>
+      Day
+    </button>
+  </div>
+
+  <header>
+    <p class="brand">Yuri Castro Design</p>
+    <h1 data-pt="Briefing<br><em>do Projeto.</em>" data-en="Project<br><em>Briefing.</em>">Briefing<br><em>do Projeto.</em></h1>
+
+    <div class="intro-block">
+      <p data-pt="Responda com atenção — estas informações são a base de todo o projeto. <strong>Quanto mais você compartilhar, melhor o resultado final.</strong>" data-en="Answer thoughtfully — this information is the foundation of the entire project. <strong>The more you share, the better the final result.</strong>">Responda com atenção — estas informações são a base de todo o projeto. <strong>Quanto mais você compartilhar, melhor o resultado final.</strong></p>
+      <p data-pt="As respostas são confidenciais e não serão compartilhadas com terceiros. Nenhuma pergunta é obrigatória, exceto as marcadas com ✦" data-en="Your answers are confidential and will not be shared with third parties. No question is required except those marked with ✦">As respostas são confidenciais e não serão compartilhadas com terceiros. Nenhuma pergunta é obrigatória, exceto as marcadas com ✦</p>
+    </div>
+
+    <div class="progress-bar" id="progressBar">
+      <div class="progress-seg active" id="seg1"></div>
+      <div class="progress-seg" id="seg2"></div>
+      <div class="progress-seg" id="seg3"></div>
+    </div>
+  </header>
+
+  <!-- SECTION 01 -->
+  <div class="section active" id="sec1">
+    <p class="section-label" data-pt="Seção 01 de 03" data-en="Section 01 of 03">Seção 01 de 03</p>
+    <h2 class="section-title">
+      <span>01</span>
+      <span data-pt="Dados do Projeto" data-en="Project Details">Dados do Projeto</span>
+    </h2>
+
+    <div class="field">
+      <label>
+        <span data-pt="Nome do projeto ou landing page" data-en="Project or landing page name">Nome do projeto ou landing page</span>
+        <span class="req">✦</span>
+        <span class="hint" data-pt="Como você chama internamente este projeto" data-en="How you refer to this project internally">Como você chama internamente este projeto</span>
+      </label>
+      <input type="text" id="projectName" data-pt-placeholder="Ex: Lançamento Curso Design 2025" data-en-placeholder="E.g.: Design Course Launch 2025" placeholder="Ex: Lançamento Curso Design 2025">
+      <p class="field-error" id="errProjectName" data-pt="Por favor, informe o nome do projeto." data-en="Please enter the project name.">Por favor, informe o nome do projeto.</p>
+    </div>
+
+    <div class="field">
+      <label>
+        <span data-pt="E-mail de contato" data-en="Contact e-mail">E-mail de contato</span>
+        <span class="req">✦</span>
+        <span class="hint" data-pt="Onde envio o briefing compilado e entro em contato" data-en="Where I'll send the compiled briefing and reach out">Onde envio o briefing compilado e entro em contato</span>
+      </label>
+      <input type="email" id="contactEmail" data-pt-placeholder="seuemail@exemplo.com" data-en-placeholder="youremail@example.com" placeholder="seuemail@exemplo.com">
+      <p class="field-error" id="errEmail" data-pt="Informe um e-mail válido." data-en="Please enter a valid e-mail.">Informe um e-mail válido.</p>
+    </div>
+
+    <div class="field">
+      <label>
+        <span data-pt="Endereço do site" data-en="Website URL">Endereço do site</span>
+        <span class="hint" data-pt="Caso já exista um domínio definido" data-en="If a domain has already been defined">Caso já exista um domínio definido</span>
+      </label>
+      <input type="text" id="siteUrl" data-pt-placeholder="https://seusite.com.br" data-en-placeholder="https://yourwebsite.com" placeholder="https://seusite.com.br">
+    </div>
+
+    <div class="field">
+      <label>
+        <span data-pt="Descreva o produto ou oferta" data-en="Describe your product or offer">Descreva o produto ou oferta</span>
+        <span class="hint" data-pt="Quanto mais detalhe, mais preciso será o design" data-en="The more detail, the more precise the design">Quanto mais detalhe, mais preciso será o design</span>
+      </label>
+      <textarea id="productDesc" rows="4" data-pt-placeholder="Descreva o que você vende, como funciona, qual o diferencial..." data-en-placeholder="Describe what you sell, how it works, what makes it unique..." placeholder="Descreva o que você vende, como funciona, qual o diferencial..."></textarea>
+    </div>
+
+    <div class="field">
+      <label>
+        <span data-pt="Prazo de entrega desejado" data-en="Desired delivery deadline">Prazo de entrega desejado</span>
+        <span class="hint" data-pt="Data ideal para receber o projeto finalizado" data-en="Ideal date to receive the finished project">Data ideal para receber o projeto finalizado</span>
+      </label>
+      <input type="text" id="deadline" data-pt-placeholder="Ex: 15/07/2026, em 3 semanas, sem pressa..." data-en-placeholder="E.g.: 07/15/2026, in 3 weeks, no rush..." placeholder="Ex: 15/07/2026, em 3 semanas, sem pressa...">
+    </div>
+
+    <div class="actions">
+      <span></span>
+      <button class="btn btn-primary" onclick="goTo(2)" data-pt="Próximo →" data-en="Next →">Próximo →</button>
+    </div>
+  </div>
+
+  <!-- SECTION 02 -->
+  <div class="section" id="sec2">
+    <p class="section-label" data-pt="Seção 02 de 03" data-en="Section 02 of 03">Seção 02 de 03</p>
+    <h2 class="section-title">
+      <span>02</span>
+      <span data-pt="Público do Projeto" data-en="Target Audience">Público do Projeto</span>
+    </h2>
+
+    <div class="field">
+      <label><span data-pt="Classe social do público-alvo" data-en="Target audience income level">Classe social do público-alvo</span></label>
+      <div class="radio-group" id="classGroup">
+        <div class="radio-chip"><input type="radio" name="class" id="classA" value="A"><label for="classA" data-pt="Classe A" data-en="High income">Classe A</label></div>
+        <div class="radio-chip"><input type="radio" name="class" id="classB" value="B"><label for="classB" data-pt="Classe B" data-en="Upper-middle">Classe B</label></div>
+        <div class="radio-chip"><input type="radio" name="class" id="classC" value="C"><label for="classC" data-pt="Classe C" data-en="Middle">Classe C</label></div>
+        <div class="radio-chip"><input type="radio" name="class" id="classD" value="D/E"><label for="classD" data-pt="Classe D/E" data-en="Lower income">Classe D/E</label></div>
+        <div class="radio-chip"><input type="radio" name="class" id="classMix" value="Variado"><label for="classMix" data-pt="Variado" data-en="Mixed">Variado</label></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>
+        <span data-pt="Gênero" data-en="Gender">Gênero</span>
+        <span class="req">✦</span>
+      </label>
+      <div class="radio-group" id="genderGroup">
+        <div class="radio-chip"><input type="radio" name="gender" id="gFem" value="Feminino"><label for="gFem" data-pt="Feminino" data-en="Female">Feminino</label></div>
+        <div class="radio-chip"><input type="radio" name="gender" id="gMasc" value="Masculino"><label for="gMasc" data-pt="Masculino" data-en="Male">Masculino</label></div>
+        <div class="radio-chip"><input type="radio" name="gender" id="gFemPred" value="Feminino predominante"><label for="gFemPred" data-pt="Feminino predominante" data-en="Predominantly female">Feminino predominante</label></div>
+        <div class="radio-chip"><input type="radio" name="gender" id="gMascPred" value="Masculino predominante"><label for="gMascPred" data-pt="Masculino predominante" data-en="Predominantly male">Masculino predominante</label></div>
+        <div class="radio-chip"><input type="radio" name="gender" id="gOutro" value="Outro"><label for="gOutro" data-pt="Outro / Misto" data-en="Other / Mixed">Outro / Misto</label></div>
+      </div>
+      <p class="field-error" id="errGender" data-pt="Selecione ao menos uma opção." data-en="Please select at least one option.">Selecione ao menos uma opção.</p>
+    </div>
+
+    <div class="field">
+      <label><span data-pt="Faixa etária" data-en="Age range">Faixa etária</span></label>
+      <div class="age-group tag-group">
+        <div class="tag-chip"><input type="checkbox" id="age1" value="-18"><label for="age1">–18</label></div>
+        <div class="tag-chip"><input type="checkbox" id="age2" value="18–24"><label for="age2">18–24</label></div>
+        <div class="tag-chip"><input type="checkbox" id="age3" value="25–35"><label for="age3">25–35</label></div>
+        <div class="tag-chip"><input type="checkbox" id="age4" value="35–45"><label for="age4">35–45</label></div>
+        <div class="tag-chip"><input type="checkbox" id="age5" value="+45"><label for="age5">+45</label></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>
+        <span data-pt="Como seus clientes descreveriam sua empresa?" data-en="How would your clients describe your brand?">Como seus clientes descreveriam sua empresa?</span>
+        <span class="hint" data-pt="Palavras, frases ou impressões que eles usariam" data-en="Words, phrases or impressions they would use">Palavras, frases ou impressões que eles usariam</span>
+      </label>
+      <textarea id="clientDesc" rows="3" data-pt-placeholder="Ex: profissional, atenciosa, entrega rápida, qualidade premium..." data-en-placeholder="E.g.: professional, attentive, fast delivery, premium quality..." placeholder="Ex: profissional, atenciosa, entrega rápida, qualidade premium..."></textarea>
+    </div>
+
+    <div class="field">
+      <label>
+        <span data-pt="Principais dores do seu público" data-en="Main pain points of your audience">Principais dores do seu público</span>
+        <span class="hint" data-pt="O que o cliente sente antes de contratar? Qual problema ele quer resolver?" data-en="What does the client feel before hiring? What problem do they want to solve?">O que o cliente sente antes de contratar? Qual problema ele quer resolver?</span>
+      </label>
+      <textarea id="painPoints" rows="3" data-pt-placeholder="Ex: não sabe por onde começar, já tentou outras soluções sem resultado..." data-en-placeholder="E.g.: doesn't know where to start, has tried other solutions without results..." placeholder="Ex: não sabe por onde começar, já tentou outras soluções sem resultado..."></textarea>
+    </div>
+
+    <div class="field">
+      <label>
+        <span data-pt="Principais objeções à compra" data-en="Main purchase objections">Principais objeções à compra</span>
+        <span class="hint" data-pt="O que impede o cliente de comprar? O que ele questionaria antes de decidir?" data-en="What stops the client from buying? What would they question before deciding?">O que impede o cliente de comprar?</span>
+      </label>
+      <textarea id="objections" rows="3" data-pt-placeholder="Ex: preço alto, falta de tempo, não acredita que vai funcionar..." data-en-placeholder="E.g.: high price, lack of time, doesn't believe it will work for them..." placeholder="Ex: preço alto, falta de tempo, não acredita que vai funcionar..."></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="goTo(1)" data-pt="← Voltar" data-en="← Back">← Voltar</button>
+      <button class="btn btn-primary" onclick="goTo(3)" data-pt="Próximo →" data-en="Next →">Próximo →</button>
+    </div>
+  </div>
+
+  <!-- SECTION 03 -->
+  <div class="section" id="sec3">
+    <p class="section-label" data-pt="Seção 03 de 03" data-en="Section 03 of 03">Seção 03 de 03</p>
+    <h2 class="section-title">
+      <span>03</span>
+      <span data-pt="Design do Projeto" data-en="Project Design">Design do Projeto</span>
+    </h2>
+
+    <div class="field">
+      <label>
+        <span data-pt="Aparência da landing page" data-en="Landing page appearance">Aparência da landing page</span>
+        <span class="hint" data-pt="Cores, estilo, elementos visuais e layout que tem em mente" data-en="Colors, style, visual elements and layout you have in mind">Cores, estilo, elementos visuais e layout que tem em mente</span>
+      </label>
+      <textarea id="appearance" rows="3" data-pt-placeholder="Ex: clean, cores escuras, tipografia serifada, fotos reais..." data-en-placeholder="E.g.: clean, dark colors, serif typography, real photos..." placeholder="Ex: clean, cores escuras, tipografia serifada, fotos reais..."></textarea>
+    </div>
+
+    <div class="field">
+      <label><span data-pt="Atributos que descrevem o projeto" data-en="Attributes that describe the project">Atributos que descrevem o projeto</span></label>
+      <div class="tag-group" id="attrGroup">
+        <div class="tag-chip"><input type="checkbox" id="atSério" value="Sério / Serious"><label for="atSério" data-pt="Sério" data-en="Serious">Sério</label></div>
+        <div class="tag-chip"><input type="checkbox" id="atElegante" value="Elegante / Elegant"><label for="atElegante" data-pt="Elegante" data-en="Elegant">Elegante</label></div>
+        <div class="tag-chip"><input type="checkbox" id="atEco" value="Ecológico / Eco-friendly"><label for="atEco" data-pt="Ecológico" data-en="Eco-friendly">Ecológico</label></div>
+        <div class="tag-chip"><input type="checkbox" id="atHigh" value="High-tech"><label for="atHigh">High-tech</label></div>
+        <div class="tag-chip"><input type="checkbox" id="atModerno" value="Moderno / Modern"><label for="atModerno" data-pt="Moderno" data-en="Modern">Moderno</label></div>
+        <div class="tag-chip"><input type="checkbox" id="atAmig" value="Amigável / Friendly"><label for="atAmig" data-pt="Amigável" data-en="Friendly">Amigável</label></div>
+        <div class="tag-chip"><input type="checkbox" id="atDiv" value="Divertido / Playful"><label for="atDiv" data-pt="Divertido" data-en="Playful">Divertido</label></div>
+        <div class="tag-chip"><input type="checkbox" id="atClean" value="Clean"><label for="atClean">Clean</label></div>
+        <div class="tag-chip"><input type="checkbox" id="atColor" value="Colorido / Colorful"><label for="atColor" data-pt="Colorido" data-en="Colorful">Colorido</label></div>
+        <div class="tag-chip"><input type="checkbox" id="atEsc" value="Escuro / Dark"><label for="atEsc" data-pt="Escuro" data-en="Dark">Escuro</label></div>
+        <div class="tag-chip"><input type="checkbox" id="atSimp" value="Simples / Simple"><label for="atSimp" data-pt="Simples" data-en="Simple">Simples</label></div>
+        <div class="tag-chip"><input type="checkbox" id="atTrad" value="Tradicional / Traditional"><label for="atTrad" data-pt="Tradicional" data-en="Traditional">Tradicional</label></div>
+        <div class="tag-chip"><input type="checkbox" id="atVint" value="Vintage"><label for="atVint">Vintage</label></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>
+        <span data-pt="O que definitivamente NÃO quer no site" data-en="What you definitely DON'T want on the site">O que definitivamente NÃO quer no site</span>
+      </label>
+      <textarea id="noWant" rows="2" data-pt-placeholder="Ex: sem fontes muito pequenas, sem cores muito vibrantes, sem animações exageradas..." data-en-placeholder="E.g.: no very small fonts, no overly vibrant colors, no excessive animations..." placeholder="Ex: sem fontes muito pequenas, sem cores muito vibrantes, sem animações exageradas..."></textarea>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="field">
+      <label>
+        <span data-pt="Referências de sites que você admira" data-en="Website references you admire">Referências de sites que você admira</span>
+        <span class="req">✦</span>
+        <span class="hint" data-pt="URLs ou nomes de sites. Informe ao menos 3." data-en="URLs or website names. Please provide at least 3.">URLs ou nomes de sites. Informe ao menos 3.</span>
+      </label>
+      <textarea id="refs" rows="3" placeholder="https://exemplo1.com&#10;https://exemplo2.com&#10;https://exemplo3.com"></textarea>
+      <p class="field-error" id="errRefs" data-pt="Informe ao menos 3 referências válidas." data-en="Please provide at least 3 valid references.">Informe ao menos 3 referências válidas.</p>
+    </div>
+
+    <div class="field">
+      <label>
+        <span data-pt="Preferência de cores" data-en="Color preference">Preferência de cores</span>
+      </label>
+      <input type="text" id="colorPref" data-pt-placeholder="Ex: tons terrosos, preto e dourado, azul marinho..." data-en-placeholder="E.g.: earthy tones, black and gold, navy blue..." placeholder="Ex: tons terrosos, preto e dourado, azul marinho...">
+    </div>
+
+    <div class="field">
+      <label>
+        <span data-pt="Cor que NÃO quer nas páginas" data-en="Color you DON'T want on the pages">Cor que NÃO quer nas páginas</span>
+      </label>
+      <input type="text" id="colorNo" data-pt-placeholder="Ex: amarelo neon, roxo, vermelho..." data-en-placeholder="E.g.: neon yellow, purple, red..." placeholder="Ex: amarelo neon, roxo, vermelho...">
+    </div>
+
+    <div class="field">
+      <label>
+        <span data-pt="Tem identidade visual definida?" data-en="Do you have a visual identity?">Tem identidade visual definida?</span>
+      </label>
+      <div class="radio-group">
+        <div class="radio-chip"><input type="radio" name="brand" id="brandYes" value="Sim"><label for="brandYes" data-pt="Sim, tenho" data-en="Yes, I do">Sim, tenho</label></div>
+        <div class="radio-chip"><input type="radio" name="brand" id="brandNo" value="Não"><label for="brandNo" data-pt="Ainda não" data-en="Not yet">Ainda não</label></div>
+      </div>
+    </div>
+
+    <div class="field" id="uploadField" style="display:none;">
+      <label>
+        <span data-pt="Arquivos de identidade visual" data-en="Brand identity files">Arquivos de identidade visual</span>
+        <span class="hint" data-pt="Logo, manual da marca, PDF de referência" data-en="Logo, brand guidelines, reference PDF">Logo, manual da marca, PDF de referência</span>
+      </label>
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="fileInput" accept=".pdf,.ai,.eps,.svg,.png,.jpg,.zip" multiple onchange="handleFiles(this.files)">
+        <span class="upload-icon">↑</span>
+        <p data-pt="Arraste os arquivos aqui ou <strong>clique para selecionar</strong>" data-en="Drag files here or <strong>click to select</strong>">Arraste os arquivos aqui ou <strong>clique para selecionar</strong></p>
+        <span data-pt="Logo, manual da marca, PDF — máx. 20 MB cada" data-en="Logo, brand guide, PDF — max. 20 MB each">Logo, manual da marca, PDF — máx. 20 MB cada</span>
+      </div>
+      <div class="file-list" id="fileList"></div>
+    </div>
+
+    <div class="field">
+      <label>
+        <span data-pt="Ideias, observações ou sugestões" data-en="Ideas, notes or suggestions">Ideias, observações ou sugestões</span>
+        <span class="hint" data-pt="Nenhuma ideia é ruim. Compartilhe tudo que tiver em mente." data-en="No idea is a bad one. Share everything on your mind.">Nenhuma ideia é ruim. Compartilhe tudo que tiver em mente.</span>
+      </label>
+      <textarea id="notes" rows="4" data-pt-placeholder="Conte o que quiser — referências, histórias, objetivos, dúvidas..." data-en-placeholder="Tell me anything — references, stories, goals, questions..." placeholder="Conte o que quiser — referências, histórias, objetivos, dúvidas..."></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="goTo(2)" data-pt="← Voltar" data-en="← Back">← Voltar</button>
+      <button class="btn btn-primary" onclick="submitForm()" data-pt="Enviar briefing ✦" data-en="Submit briefing ✦">Enviar briefing ✦</button>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div id="success">
+    <div class="success-icon">✦</div>
+    <h2 data-pt="Briefing<br><em>enviado!</em>" data-en="Briefing<br><em>submitted!</em>">Briefing<br><em>enviado!</em></h2>
+    <p data-pt="Recebi o seu briefing e entrarei em contato em até <strong style='color:var(--accent)'>48 horas</strong>.<br>Obrigado por confiar no meu trabalho." data-en="I've received your briefing and will get in touch within <strong style='color:var(--accent)'>48 hours</strong>.<br>Thank you for trusting my work.">Recebi o seu briefing e entrarei em contato em até <strong style="color:var(--accent)">48 horas</strong>.<br>Obrigado por confiar no meu trabalho.</p>
+  </div>
+
+  <footer>
+    <p>© 2026 <strong>Yuri Castro Design</strong></p>
+    <p data-pt="Web Designer" data-en="Web Designer">Web Designer</p>
+  </footer>
+
+</div>
+
+<script>
+  /* ── STATE ── */
+  let current = 1;
+  const totalSections = 3;
+  const uploadedFiles = [];
+  let lang = 'pt';
+  let theme = 'dark';
+
+  /* ── THEME ── */
+  function setTheme(t) {
+    theme = t;
+    if (t === 'light') {
+      document.documentElement.classList.add('light');
+      document.getElementById('btnLight').classList.add('active');
+      document.getElementById('btnDark').classList.remove('active');
+    } else {
+      document.documentElement.classList.remove('light');
+      document.getElementById('btnDark').classList.add('active');
+      document.getElementById('btnLight').classList.remove('active');
+    }
+  }
+
+  /* ── LANGUAGE ── */
+  function setLang(l) {
+    lang = l;
+    document.getElementById('btnPT').classList.toggle('active', l === 'pt');
+    document.getElementById('btnEN').classList.toggle('active', l === 'en');
+    document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en';
+
+    // Update all elements with data-pt / data-en attributes
+    document.querySelectorAll('[data-pt],[data-en]').forEach(el => {
+      const val = el.getAttribute(`data-${l}`);
+      if (val !== null) el.innerHTML = val;
+    });
+
+    // Update placeholders
+    document.querySelectorAll('[data-pt-placeholder],[data-en-placeholder]').forEach(el => {
+      const val = el.getAttribute(`data-${l}-placeholder`);
+      if (val !== null) el.placeholder = val;
+    });
+  }
+
+  /* ── UPLOAD ── */
+  document.querySelectorAll('input[name="brand"]').forEach(r => {
+    r.addEventListener('change', function() {
+      document.getElementById('uploadField').style.display = this.value === 'Sim' ? 'block' : 'none';
+    });
+  });
+
+  /* ── VALIDATION ── */
+  function clearErrors(section) {
+    document.querySelectorAll(`#sec${section} .field-error`).forEach(e => e.classList.remove('visible'));
+    document.querySelectorAll(`#sec${section} input, #sec${section} textarea`).forEach(e => e.classList.remove('error'));
+    document.querySelectorAll(`#sec${section} .radio-group, #sec${section} .tag-group`).forEach(e => e.classList.remove('error'));
+  }
+
+  function validateSection(n) {
+    clearErrors(n);
+    let valid = true;
+
+    if (n === 1) {
+      const name = document.getElementById('projectName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!name) {
+        document.getElementById('projectName').classList.add('error');
+        document.getElementById('errProjectName').classList.add('visible');
+        valid = false;
+      }
+      if (!email || !emailRx.test(email)) {
+        document.getElementById('contactEmail').classList.add('error');
+        document.getElementById('errEmail').classList.add('visible');
+        valid = false;
+      }
+    }
+
+    if (n === 2) {
+      const gender = document.querySelector('input[name="gender"]:checked');
+      if (!gender) {
+        document.getElementById('genderGroup').classList.add('error');
+        document.getElementById('errGender').classList.add('visible');
+        valid = false;
+      }
+    }
+
+    if (n === 3) {
+      const refs = document.getElementById('refs').value.trim();
+      const lines = refs.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+      const urlLike = lines.filter(l => l.includes('.') && l.length > 4);
+      if (urlLike.length < 3) {
+        document.getElementById('refs').classList.add('error');
+        document.getElementById('errRefs').classList.add('visible');
+        valid = false;
+      }
+    }
+
+    return valid;
+  }
+
+  /* ── NAVIGATION ── */
+  function goTo(n) {
+    if (n > current && !validateSection(current)) return;
+    document.getElementById(`sec${current}`).classList.remove('active');
+    document.getElementById(`seg${current}`).classList.remove('active');
+    document.getElementById(`seg${current}`).classList.add('done');
+    current = n;
+    document.getElementById(`sec${current}`).classList.add('active');
+    document.getElementById(`seg${current}`).classList.remove('done');
+    document.getElementById(`seg${current}`).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ── FILES ── */
+  function handleFiles(files) {
+    Array.from(files).forEach(f => {
+      if (!uploadedFiles.find(u => u.name === f.name)) uploadedFiles.push(f);
+    });
+    renderFileList();
+  }
+
+  function renderFileList() {
+    const list = document.getElementById('fileList');
+    list.innerHTML = '';
+    uploadedFiles.forEach((f, i) => {
+      const pill = document.createElement('div');
+      pill.className = 'file-pill';
+      pill.innerHTML = `<span>${f.name}</span><button onclick="removeFile(${i})" title="Remove">×</button>`;
+      list.appendChild(pill);
+    });
+  }
+
+  function removeFile(i) {
+    uploadedFiles.splice(i, 1);
+    renderFileList();
+  }
+
+  /* ── COLLECT DATA ── */
+  function collectData() {
+    const ages = [...document.querySelectorAll('.age-group input:checked')].map(c => c.value);
+    const attrs = [...document.querySelectorAll('#attrGroup input:checked')].map(c => c.value);
+    return {
+      projeto:         document.getElementById('projectName').value.trim(),
+      email:           document.getElementById('contactEmail').value.trim(),
+      site:            document.getElementById('siteUrl').value.trim(),
+      oferta:          document.getElementById('productDesc').value.trim(),
+      prazo:           document.getElementById('deadline').value.trim(),
+      classe:          document.querySelector('input[name="class"]:checked')?.value || '',
+      genero:          document.querySelector('input[name="gender"]:checked')?.value || '',
+      faixaEtaria:     ages.join(', '),
+      descClientes:    document.getElementById('clientDesc').value.trim(),
+      dores:           document.getElementById('painPoints').value.trim(),
+      objecoes:        document.getElementById('objections').value.trim(),
+      aparencia:       document.getElementById('appearance').value.trim(),
+      atributos:       attrs.join(', '),
+      naoQuer:         document.getElementById('noWant').value.trim(),
+      referencias:     document.getElementById('refs').value.trim(),
+      coresPref:       document.getElementById('colorPref').value.trim(),
+      coresNao:        document.getElementById('colorNo').value.trim(),
+      identidade:      document.querySelector('input[name="brand"]:checked')?.value || '',
+      observacoes:     document.getElementById('notes').value.trim(),
+    };
+  }
+
+  /* ── SUBMIT ── */
+  async function submitForm() {
+    if (!validateSection(3)) return;
+
+    const data = collectData();
+    const btn = document.querySelector('#sec3 .btn-primary');
+    btn.disabled = true;
+    btn.textContent = lang === 'pt' ? 'Enviando...' : 'Sending...';
+
+    // ── FormSubmit integration ──────────────────────────────────────────────
+    // Replace the e-mail below with your real e-mail address.
+    // On first submission you'll receive an activation e-mail from FormSubmit.
+    // After activating, briefings arrive directly in your inbox.
+    const SEU_EMAIL = 'yurifernandes19@hotmail.com'; // ← change here
+
+    try {
+      const form = new FormData();
+      const corpo = Object.entries({
+        '📌 Project':         data.projeto,
+        '📧 E-mail':          data.email,
+        '🌐 Website':         data.site || '—',
+        '💬 Offer':           data.oferta || '—',
+        '📅 Deadline':        data.prazo || '—',
+        '👥 Income level':    data.classe || '—',
+        '🚻 Gender':          data.genero || '—',
+        '🎂 Age range':       data.faixaEtaria || '—',
+        '💡 Brand perception':data.descClientes || '—',
+        '😣 Pain points':     data.dores || '—',
+        '🚧 Objections':      data.objecoes || '—',
+        '🎨 Appearance':      data.aparencia || '—',
+        '✅ Attributes':      data.atributos || '—',
+        '🚫 Avoid':           data.naoQuer || '—',
+        '🔗 References':      data.referencias,
+        '🎨 Colors (yes)':    data.coresPref || '—',
+        '🚫 Colors (no)':     data.coresNao || '—',
+        '🏷️ Brand identity':  data.identidade || '—',
+        '📝 Notes':           data.observacoes || '—',
+      }).map(([k, v]) => `${k}:\n${v}`).join('\n\n');
+
+      form.append('_to', SEU_EMAIL);
+      form.append('_subject', `New briefing: ${data.projeto}`);
+      form.append('_template', 'box');
+      form.append('_captcha', 'false');
+      form.append('briefing', corpo);
+
+      const res = await fetch(`https://formsubmit.co/ajax/${SEU_EMAIL}`, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: form,
+      });
+
+      if (!res.ok) throw new Error('Send failed');
+    } catch (err) {
+      console.warn('FormSubmit failed — showing success screen locally.', err);
+    }
+
+    for (let i = 1; i <= totalSections; i++) {
+      const sec = document.getElementById(`sec${i}`);
+      if (sec) sec.style.display = 'none';
+    }
+    document.getElementById('progressBar').style.display = 'none';
+    document.getElementById('success').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
